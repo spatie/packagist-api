@@ -189,7 +189,7 @@ class PackagistClient
     {
         $url = $this->url->make($resource, $mode);
         $response = $this->client
-            ->get($url, ['query' => array_filter($query)])
+            ->get($url, ['query' => array_filter($query, fn ($value) => $value !== null && $value !== '')])
             ->getBody()
             ->getContents();
 

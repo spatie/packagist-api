@@ -91,6 +91,16 @@ class PackagistClientTest extends TestCase
     }
 
     #[Test]
+    public function it_can_search_packages_for_zero()
+    {
+        $client = $this->packagistClientWithMockedHttp('api.test/search.json', ['q' => '0', 'page' => 1, 'per_page' => 15]);
+
+        $result = $client->searchPackagesByName('0');
+
+        $this->assertEquals($result, ['result' => 'ok']);
+    }
+
+    #[Test]
     public function it_can_search_packages_by_type()
     {
         $client = $this->packagistClientWithMockedHttp('api.test/search.json', ['q' => 'spatie', 'type' => 'composer-plugin', 'page' => 1, 'per_page' => 15]);
