@@ -2,6 +2,14 @@
 
 All notable changes to `packagist-api` will be documented in this file
 
+## 2.1.3 - 2026-12-15
+
+### What’s Changed
+
+* Preserve zero-valued search and query parameters by @mokshupadhyay in https://github.com/spatie/packagist-api/pull/26. Searches for `0`, zero-valued tags, and zero-valued pagination parameters are now sent to Packagist rather than silently dropped. Null and empty-string query values are still omitted.
+
+**Full Changelog**: https://github.com/spatie/packagist-api/compare/2.1.2...2.1.3
+
 ## 2.1.2 - 2026-07-22
 
 ### What's Changed
@@ -20,7 +28,7 @@ All notable changes to `packagist-api` will be documented in this file
 
 ### What's Changed
 
-* [B/C Break] Use the v2 metadata for package metadata, misc. dependency updates, new API endpoints by @mbabker in https://github.com/spatie/packagist-api/pull/22
+* \[B/C Break\] Use the v2 metadata for package metadata, misc. dependency updates, new API endpoints by @mbabker in https://github.com/spatie/packagist-api/pull/22
 
 ### New Contributors
 
